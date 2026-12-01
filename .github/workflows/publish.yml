@@ -112,6 +112,15 @@ jobs:
         run: node tools/ci-audit.mjs
 
       # 当前版本是否已发布过（避免重复触发同一版本时发布失败炸掉 workflow）
+
+      # 二改 v881：价目表 / 峰谷 / 法定节假日审计。这三样错了都不会报错 ——
+      #   官方调价后继续按旧价算「今日已用」，春节没补日期就把 9 天按高峰价（贵一倍）算。
+      #   检查：价目数字 = 基线、高峰 = 空闲×2、高峰时段 = 9-12/14-18、
+      #         节假日表按「首日 + 连续天数」与官方摘要逐段对齐、调休上班日必须落在周末、
+      #         核对日期距今不超过 180 天（--strict 下超期直接失败）。
+      - name: Pricing & holiday audit
+        run: node tools/pricing-audit.mjs --strict
+
       - name: Check if version already published
         id: check
         run: |

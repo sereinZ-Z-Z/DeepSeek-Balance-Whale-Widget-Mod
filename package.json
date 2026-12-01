@@ -12,7 +12,8 @@
   "type": "module",
   "main": "lib/index.js",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "audit:pricing": "node tools/pricing-audit.mjs"
   },
   "icon": "./icon.png",
   "engines": {

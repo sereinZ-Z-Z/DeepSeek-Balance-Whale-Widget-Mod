@@ -336,7 +336,7 @@ lib/                   host side (unmodified)
 assets/
   whale-widget.js      the widget itself (every fork change lives in this file)
   *.png *.gif *.mp3    characters, animations, sound effects
-tools/                 upstream's CI audit scripts (unmodified)
+tools/                 CI audit scripts (upstream's + pricing-audit.mjs from this fork)
 test/                  self-check (`npm test`, 37: 14 fork invariants + 23 accounting)
 screenshots.json       screenshot list used by the marketplace page
 cordis.patch.yml       plugin mount declaration (unmodified)
@@ -366,6 +366,31 @@ npm test
 CI runs this on every push; if it goes red, an increment was dropped — use the function name in the error to find it in `assets/whale-widget.js`.
 
 A second file, `test/accounting.test.mjs` (23 assertions), covers the money math instead: a balance drop counts as spend, a rise counts as a top-up awaiting review, a new day starts from that day's balance, older books survive an API-key change, the reconcile formula (opening + credits − other debits − closing), `revision` conflicts returning 409, the four-step fallback order, and the 10-minute gap threshold behind the "partial data" flag. Division of labour: the first file stops features from being silently overwritten, this one stops a wrong number from being silently displayed — `lib/accounting.mjs` never throws on a bad calculation, it just shows the wrong amount.
+
+## Price table and statutory holidays
+
+The widget prices "used today" and per-turn cost from a **built-in rate card** (`BASE_PRICE` / `PRO_PRICE` in `lib/index.js`) rather than asking the API in real time — there is no pricing endpoint, and historical entries should be priced at the rate in force at the time. Two things can therefore go **stale without any error**:
+
+- **Unit prices**: after a DeepSeek price change, a stale table keeps computing at the old rate. No exception, normal UI, wrong number.
+- **Statutory holidays**: peak/off-peak is decided by "Beijing time, Mon–Fri, excluding statutory holidays, 09:00–12:00 and 14:00–18:00"; holidays are off-peak all day. Miss a year and every weekday holiday that year is billed at peak (double).
+
+`tools/pricing-audit.mjs` watches both:
+
+```bash
+npm run audit:pricing                   # for humans
+node tools/pricing-audit.mjs --strict   # for CI (staleness also fails)
+```
+
+It checks: prices match the baseline (verified line by line against the official page on 2026-12-02), peak = 2 × off-peak, the peak windows, the holiday table aligned segment by segment ("first day + consecutive days") against the official summary, no extra non-holiday marked, every make-up workday falling on a weekend, and the check date being within 180 days.
+
+**Each November**, after the State Council publishes next year's schedule:
+
+1. Add the holiday dates to `HOLIDAY_VALLEY` — only the *holidays*; make-up workdays all fall on weekends, so the "weekend is always off-peak" implementation needs no change.
+2. Add that year's "first day + count" to `OFFICIAL_HOLIDAYS` in `tools/pricing-audit.mjs`.
+
+If skipped: CI goes red after November ("next year not covered" is a hard error under `--strict`), and the About / self-check panel shows "next year's schedule not added yet — billed at peak from 1 January".
+
+> The 2027 schedule was published on 2026-11-05 and is already covered here (29 days); all five make-up workdays (1/31, 2/14, 5/8, 9/26, 10/9) were checked and fall on weekends.
 
 ## Compatibility & limits
 

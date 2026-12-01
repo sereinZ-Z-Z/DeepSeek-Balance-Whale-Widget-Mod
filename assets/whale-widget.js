@@ -2950,6 +2950,29 @@ function aboutRender() {
       d.balance.ok ? 'dshwv-about-ok' : 'dshwv-about-bad')
     if (d.balance.error) row('余额失败原因', String(d.balance.error).slice(0, 22) + (String(d.balance.error).length > 22 ? '…' : ''), '余额失败原因: ' + d.balance.error, 'dshwv-about-bad')
   } else row('余额取数', '本次会话尚未取过', '余额取数: 本次会话尚未取过（点一次鲸鱼会触发）')
+  // 二改 v881：价目表核对状态。官方调价后若不同步改 lib/index.js 的价目表，峰谷与每轮消耗会继续按旧价算，
+  //   而界面一切正常 —— 这是"数字错了但没有报错"的典型，只能靠把核对日期摆出来让人看见。
+  //   超期（默认 180 天）标黄；老宿主没有 pricing 字段则不显示这一行。
+  if (d.pricing) {
+    var pr = d.pricing
+    var prAge = typeof pr.ageDays === 'number' ? pr.ageDays : null
+    var prFresh = prAge != null && prAge >= 0 && prAge <= (pr.staleDays || 180)
+    var prShort = pr.checkedAt + (prAge == null ? '' : (prAge === 0 ? '（今天）' : '（' + prAge + ' 天前）')) + (prFresh ? '' : ' · 建议核对')
+    var prPrices = function (x) {
+      return x ? x.hit.join('/') + ' · ' + x.miss.join('/') + ' · ' + x.out.join('/') : '?'
+    }
+    row('价目表核对', prShort,
+      '价目表核对: ' + pr.checkedAt + ' · 距今 ' + (prAge == null ? '未知' : prAge + ' 天') +
+      ' · 阈值 ' + (pr.staleDays || 180) + ' 天' + (prFresh ? '' : '（已超期，官方可能调价）') +
+      ' · 来源 ' + pr.source +
+      ' · 单位 ' + (pr.unit || '元/百万 tokens · 空闲/高峰') +
+      ' · Flash 价格（命中 / 未命中 / 输出）' + prPrices(pr.prices && pr.prices.flash) +
+      ' · Pro 价格（命中 / 未命中 / 输出）' + prPrices(pr.prices && pr.prices.pro) +
+      ' · 高峰时段 ' + ((pr.peakHours || []).join('、') || '?') +
+      ' · 节假日表覆盖 ' + (pr.holidays && pr.holidays.through ? pr.holidays.through + ' 年（共 ' + pr.holidays.days + ' 天）' : '未知') +
+      (pr.holidays && pr.holidays.nextYearCovered === false ? ' · 次年安排尚未补，1 月 1 日起会按高峰价算' : ''),
+      prFresh ? 'dshwv-about-ok' : 'dshwv-about-bad')
+  }
   if (d.codex && d.codex.enabled) {
     row('Codex 统计', '已启用' + (d.codex.files != null ? ' · ' + d.codex.files + ' 个会话' : ''),
       'Codex 统计: 已启用 · 最近扫描 ' + aboutFmtTime(d.codex.snapAt) + ' · 跳过 ' + (d.codex.skipped != null ? d.codex.skipped : '—') + ' · 延后 ' + (d.codex.deferred != null ? d.codex.deferred : '—'),
