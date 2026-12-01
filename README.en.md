@@ -158,6 +158,7 @@ Full history: [`CHANGELOG.md`](CHANGELOG.md).
 
 | Version | Change |
 |---|---|
+| `v0.5.1-mod.2` | Add 2027 statutory holidays (without them, weekday holidays from 2027 on are billed at peak); price-table check date visible in self-check; widget version now reports the real package version |
 | `v0.5.1-mod.1` | Fix "balance/peak unchanged after switching": markerless module groups enter auto mode; peak, bonus and top-up hidden in third-party mode |
 | `v0.5.0-mod.1` | Initial fork: source switching, 24 solid + 6 animated colors, one-click reload |
 
@@ -177,7 +178,7 @@ Full history: [`CHANGELOG.md`](CHANGELOG.md).
 > has **never** been published there. So `dsh plugin add dsh-whale-widget` installs the **upstream** build with
 > none of the fork's features — and it installs cleanly, so nothing tells you anything went wrong.
 > This fork is only reachable by a source spec: `github:sereinZ-Z-Z/DeepSeek-Balance-Whale-Widget-Mod`
-> (optionally `#v0.5.1-mod.1` to pin), `link:<local dir>`, or `file:<local dir>`.
+> (optionally `#v0.5.1-mod.2` to pin), `link:<local dir>`, or `file:<local dir>`.
 
 ### Step 0: which host are you in?
 
@@ -219,7 +220,7 @@ Notes:
 
 - `plugin_manager` is scoped to the current profile (`desktop` in the app); the host installs and registers the bundle with its own package manager. No terminal needed.
 - Spec syntax matches `dsh plugin`: `github:<user>/<repo>`, `link:<local dir>`, `<name>@<version>`. What is actually supported depends on the tool's response.
-- To pin a version, add a ref: `github:sereinZ-Z-Z/DeepSeek-Balance-Whale-Widget-Mod#v0.5.1-mod.1`. Without a ref it tracks `main`. This fork is **not published to npm** — `dsh-whale-widget` there is upstream `0.4.2` — so `dsh-whale-widget@0.5.1-mod.1` will not work here, and a bare `dsh-whale-widget` installs upstream.
+- To pin a version, add a ref: `github:sereinZ-Z-Z/DeepSeek-Balance-Whale-Widget-Mod#v0.5.1-mod.2`. Without a ref it tracks `main`. This fork is **not published to npm** — `dsh-whale-widget` there is upstream `0.4.2` — so `dsh-whale-widget@0.5.1-mod.2` will not work here, and a bare `dsh-whale-widget` installs upstream.
 - If the tool is unavailable or lacks the operation, ask DSH which host capability is missing — do **not** work around it with `--profile web`.
 
 **Restart after installing**: the tool may return `"application":"applied"`, which does not mean the current window has rendered the widget. If the corner is empty, **fully quit the app (including the tray icon)** and reopen it.

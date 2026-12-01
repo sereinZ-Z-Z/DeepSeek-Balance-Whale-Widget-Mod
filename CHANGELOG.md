@@ -25,13 +25,18 @@
 |---|---|---|---|
 | [`0.5.1-mod.1`](#051-mod1--2026-11-26) | 2026-11-26 | `v0.4.2` | 修「切到第三方后余额和峰谷没变化」——默认气泡进入自动模式 |
 | [`0.5.0-mod.1`](#050-mod1--2026-11-24) | 2026-11-24 | `v0.4.2` | 首版：显示源切换、24 色 + 6 流动渐变、一键重载 |
-| [未发布](#unreleased--2026-12-02) | 2026-12-02 | — | 工程化：自检 47 条（含记账与价目审计）、补 2027 法定节假日、市场截图清单（不改运行行为） |
+| [`0.5.1-mod.2`](#051-mod2--2026-12-02) | 2026-12-02 | `v0.4.2` | 补 2027 法定节假日（修计费口径）、价目表可审计、记账内核 23 条单测 |
 
 ---
 
-## [Unreleased] — 2026-12-02
+## [0.5.1-mod.2] — 2026-12-02
 
-工程化增量。**不改插件运行行为**，所以没有单独发版、没有新标签 —— 装了 `0.5.1-mod.1` 的人不更新也不会少任何功能。
+> **上游基版**：`MeteorNOX/DeepSeek-Balance-Whale-Widget` **v0.4.2**（与 `0.5.1-mod.1` 相同，本次未跟随上游新版本）
+> **发布**：[Release v0.5.1-mod.2](https://github.com/sereinZ-Z-Z/DeepSeek-Balance-Whale-Widget-Mod/releases/tag/v0.5.1-mod.2)
+
+**这一版会改变计算结果，装了 `0.5.1-mod.1` 就建议升。** 上一个版本留下的问题是：法定节假日表只列到 2026-12-31，而 2027 年的安排 2026-11-05 已由国办发布，其中元旦 1 月 1 日是**周五**（工作日）。不补的话，从 2027-01-01 起，每个落在工作日的法定假日都会被按高峰价计费——贵一倍，且不会有任何报错。本版补齐了 2027 全年，并把「价目表什么时候核对过」变成界面上能看见的东西。
+
+同时把挂件里显示的版本号从上游基版号 `0.4.2` 改成真实包版本 `0.5.1-mod.2`。此前装的是二改版、自检面板却显示 `0.4.2`，与「装了原版」的表现无法区分——这正是上一轮排查 `¥0.00` 时最先卡住的地方。
 
 ### 新增
 
@@ -61,6 +66,7 @@
 - **仓库 topics 从 5 个扩到 9 个** —— 补 `cordis`、`deepseek`、`dsh-plugins`、`floating-widget`。此项属于仓库设置，不在代码里。影响的是 `dsh-plugin.org` 这类按 topic 每日扫描的目录站能不能收到本仓库。
 - **`README.md`** —— 新增「自检：`npm test`」一节；目录结构补 `test/` 与 `screenshots.json`；兼容性一节说明 CI 多了这层检查。
 - **`README.md` / `README.en.md`** —— 新增「配置第三方中转站」一节（中英各一份）：四步界面路径、先用 `curl` 判断站方是否开放账单接口的三档分类、OneAPI / New API 的免填项与 Base URL 不带 `/v1` 的坑、自定义 HTTP 的字段对照表（路径语法 `a.b[0].c`、乘数、请求头列表、必须勾「允许把凭据发送到自定义地址」）、无余额接口时的「事件匹配 + 自定义单价」替代方案，以及 7 条常见错误对照。此前 README 只写了配置文件位置，没有界面步骤。
+- **挂件里显示的版本号改为真实包版本** —— `BUILD_VERSION` 与两处 payload 里的 `version: '…'` 由 `0.4.2` 改成 `0.5.1-mod.2`（三处必须同步，否则自检面板的「版本自洽」会报「不一致」）。提取版本字面量的正则同时从 `[\d.]+` 放宽到 `[^']+`，否则带 `-mod.2` 后缀的字面量抽不到，面板会误报。
 - **`README.md` / `README.en.md`** —— 安装一节补一条警示，并在文首加一行提示：npm 上的 `dsh-whale-widget` 属于原作者（latest `0.4.2`，2026-11-05），本仓库**从未发布到 npm**，所以 `dsh plugin add dsh-whale-widget` 只写包名拿到的必然是**原版** —— 装得上、跑得起来、不报错，只是二改功能全都没有。排查表里「菜单少了那三行」一项也改成**先查来源、再查缓存**，两种情况原来混在一条里，容易让人一直去清缓存。
 - 删掉误建的空目录 `test-out`（未跟踪，无影响）。
 
@@ -153,6 +159,7 @@ dsh plugin --profile web add github:sereinZ-Z-Z/DeepSeek-Balance-Whale-Widget-Mo
 
 ---
 
-[Unreleased]: https://github.com/sereinZ-Z-Z/DeepSeek-Balance-Whale-Widget-Mod/compare/v0.5.1-mod.1...HEAD
+[Unreleased]: https://github.com/sereinZ-Z-Z/DeepSeek-Balance-Whale-Widget-Mod/compare/v0.5.1-mod.2...HEAD
+[0.5.1-mod.2]: https://github.com/sereinZ-Z-Z/DeepSeek-Balance-Whale-Widget-Mod/compare/v0.5.1-mod.1...v0.5.1-mod.2
 [0.5.1-mod.1]: https://github.com/sereinZ-Z-Z/DeepSeek-Balance-Whale-Widget-Mod/compare/v0.5.0-mod.1...v0.5.1-mod.1
 [0.5.0-mod.1]: https://github.com/sereinZ-Z-Z/DeepSeek-Balance-Whale-Widget-Mod/releases/tag/v0.5.0-mod.1

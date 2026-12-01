@@ -159,6 +159,7 @@ curl -s -H "Authorization: Bearer sk-你的key" https://你的站/v1/dashboard/b
 
 | 版本 | 变更 |
 |---|---|
+| `v0.5.1-mod.2` | 补 2027 法定节假日（不补则 2027 起工作日的假日按高峰价算）；价目表核对日期可在自检面板看到；挂件版号改为真实包版本 |
 | `v0.5.1-mod.1` | 修「切到第三方后余额/峰谷没变」：无 `only` 标记的模块进入自动模式；峰谷、赠金、充值余额在第三方态一律隐藏 |
 | `v0.5.0-mod.1` | 首版：显示源切换、余额颜色（24 纯色 + 6 流动）、一键重载页面 |
 
@@ -177,7 +178,7 @@ curl -s -H "Authorization: Bearer sk-你的key" https://你的站/v1/dashboard/b
 > npm 上的 `dsh-whale-widget` 属于原作者（latest `0.4.2`，2026-11-05），本仓库的版本**从未发布到 npm**。
 > 所以 `dsh plugin add dsh-whale-widget`（只写包名、不带来源）拿到的一定是**原版**，二改功能一个都没有 ——
 > 而且它装得上、跑得起来、不报错，你只会觉得「怎么跟我看到的不一样」。
-> 装本仓库只认这三种来源写法：`github:sereinZ-Z-Z/DeepSeek-Balance-Whale-Widget-Mod`（可加 `#v0.5.1-mod.1` 锁版本）、`link:<本地目录>`、`file:<本地目录>`。
+> 装本仓库只认这三种来源写法：`github:sereinZ-Z-Z/DeepSeek-Balance-Whale-Widget-Mod`（可加 `#v0.5.1-mod.2` 锁版本）、`link:<本地目录>`、`file:<本地目录>`。
 
 ### 第 0 步：先确认你在哪种宿主里用
 
@@ -216,7 +217,7 @@ error: profile "desktop" is managed exclusively by the Electron application
 
 - `plugin_manager` 的作用域就是当前 profile（桌面端为 `desktop`），由宿主用自带的包管理器完成安装与挂载登记，不需要你开终端。
 - 安装规格的写法和 `dsh plugin` 一致：`github:<用户>/<仓库>`、`link:<本地目录>`、`<包名>@<版本>`。具体支持到哪一步以工具实际返回为准。
-- 想固定版本：GitHub 源可以带 ref 锁到某个标签，例如 `github:sereinZ-Z-Z/DeepSeek-Balance-Whale-Widget-Mod#v0.5.1-mod.1`；不带 ref 就跟 `main`。本仓库**没有发布到 npm**（npm 上的 `dsh-whale-widget` 是原版 `0.4.2`），所以 `dsh-whale-widget@0.5.1-mod.1` 这种写法在这里用不上；写成裸包名 `dsh-whale-widget` 只会装回原版。
+- 想固定版本：GitHub 源可以带 ref 锁到某个标签，例如 `github:sereinZ-Z-Z/DeepSeek-Balance-Whale-Widget-Mod#v0.5.1-mod.2`；不带 ref 就跟 `main`。本仓库**没有发布到 npm**（npm 上的 `dsh-whale-widget` 是原版 `0.4.2`），所以 `dsh-whale-widget@0.5.1-mod.2` 这种写法在这里用不上；写成裸包名 `dsh-whale-widget` 只会装回原版。
 - 工具不可用、或它不支持你要做的操作时，先让 DSH 说明缺哪项宿主能力，**不要**绕过限制改用 `--profile web`。
 
 **装完要重启**：工具可能返回 `"application":"applied"`，但这不代表当前窗口已经渲染出挂件。若右下角没东西，**完全退出客户端（含系统托盘）再打开**。
