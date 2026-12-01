@@ -15,6 +15,9 @@
     "test": "node --test"
   },
   "icon": "./icon.png",
+  "engines": {
+    "node": ">=18"
+  },
   "author": "Serein",
   "repository": {
     "type": "git",

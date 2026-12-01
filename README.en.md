@@ -337,7 +337,7 @@ assets/
   whale-widget.js      the widget itself (every fork change lives in this file)
   *.png *.gif *.mp3    characters, animations, sound effects
 tools/                 upstream's CI audit scripts (unmodified)
-test/                  fork invariant self-check (`npm test`, 14 assertions)
+test/                  self-check (`npm test`, 37: 14 fork invariants + 23 accounting)
 screenshots.json       screenshot list used by the marketplace page
 cordis.patch.yml       plugin mount declaration (unmodified)
 README.original.md     upstream README, archived for reference
@@ -364,6 +364,8 @@ npm test
 ```
 
 CI runs this on every push; if it goes red, an increment was dropped — use the function name in the error to find it in `assets/whale-widget.js`.
+
+A second file, `test/accounting.test.mjs` (23 assertions), covers the money math instead: a balance drop counts as spend, a rise counts as a top-up awaiting review, a new day starts from that day's balance, older books survive an API-key change, the reconcile formula (opening + credits − other debits − closing), `revision` conflicts returning 409, the four-step fallback order, and the 10-minute gap threshold behind the "partial data" flag. Division of labour: the first file stops features from being silently overwritten, this one stops a wrong number from being silently displayed — `lib/accounting.mjs` never throws on a bad calculation, it just shows the wrong amount.
 
 ## Compatibility & limits
 
