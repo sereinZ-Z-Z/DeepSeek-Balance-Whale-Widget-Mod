@@ -31,6 +31,7 @@
   "files": [
     "lib",
     "assets",
+    "tools/pricing-audit.mjs",
     "icon.png",
     "cordis.patch.yml",
     "README.md",
